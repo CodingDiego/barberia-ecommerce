@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand palette */
+  --background: #05040a; /* Ink background */
+  --foreground: #f5eee3; /* Warm cream */
+  --muted: #18151f; /* Charcoal */
+  --muted-foreground: #a89b8a; /* Muted-foreground */
+  --accent: #d9a441; /* Brass accent */
+  --accent-soft: rgba(217, 164, 65, 0.16); /* Brass soft */
+  --border: #2a232f; /* Warm stone / border */
+
+  /* Optional surfaces for elevated cards and oxblood accents */
+  --surface-elevated: #0d0a12;
+  --surface-oxblood: #3b1417;
+}
+
+/* Keep dark mode aligned with the primary shell so the experience is stable */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #05040a;
+    --foreground: #f5eee3;
+    --muted: #18151f;
+    --muted-foreground: #a89b8a;
+    --accent: #d9a441;
+    --accent-soft: rgba(217, 164, 65, 0.16);
+    --border: #2a232f;
+
+    --surface-elevated: #0d0a12;
+    --surface-oxblood: #3b1417;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---- Animations (respect reduced motion) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.5s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.4s ease-out forwards;
+  }
+
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+
+  .animate-duration-500 { animation-duration: 0.5s; }
+  .animate-duration-700 { animation-duration: 0.7s; }
 }
